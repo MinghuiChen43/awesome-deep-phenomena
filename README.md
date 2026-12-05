@@ -61,6 +61,11 @@ Our understanding of modern neural networks lags behind their practical successe
   - Key Word: Loss Landscape; Sharp Minima; Generalization.
   - <details><summary>Digest</summary> The volume hypothesis suggests deep learning is effective because it is likely to find flat minima due to their large volumes, and flat minima generalize well. This picture does not explain the role of large datasets in generalization. Measuring minima volumes under varying amounts of training data reveals sharp minima which generalize well exist, but are unlikely to be found due to their small volumes. Increasing data changes the loss landscape, such that previously small generalizing minima become (relatively) large.
 
+- FreeRet: MLLMs as Training-Free Retrievers. [[paper]](https://arxiv.org/abs/2509.24621) [[code]](https://github.com/MCG-NJU/FreeRet)
+  - Yuhan Zhu, Xiangyu Zeng, Chenting Wang, Xinhao Li, Chunxu Liu, Yicheng Xu, Ziang Yan, Yi Wang, Limin Wang. *ICML 2026*
+  - Key Word: Multimodal Representations; Lexicalization Pressure; Framing Effects; Training-Free Retrieval; Representation Readout.
+  - <details><summary>Digest</summary> This paper investigates whether off-the-shelf multimodal large language models (MLLMs) can serve as retrievers without post-hoc training. It finds that bypassing final lexical-alignment layers yields more semantically faithful embeddings, while explicit conditioning priors and neutral multiple-choice framing mitigate framing effects during reranking. Across 46 datasets on MMEB and MMEB-V2, the resulting plug-and-play two-stage retriever outperforms contrastively trained baselines while preserving generation capabilities for unified multimodal RAG.</details>
+
 
 ### Empirical Study: 2024
 
