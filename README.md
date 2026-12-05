@@ -10,6 +10,8 @@
 
 Our understanding of modern neural networks lags behind their practical successes. This growing gap poses a challenge to the pace of progress in machine learning because fewer pillars of knowledge are available to designers of models and algorithms [(Hanie Sedghi)](https://odsc.com/speakers/understanding-deep-learning-phenomena/). Inspired by the [ICML 2019 workshop Identifying and Understanding Deep Learning Phenomena](http://deep-phenomena.org/), I collect papers and related resources which present interesting empirical study and insight into the nature of deep learning.  
 
+:globe_with_meridians: **Browse, search and filter all papers by year, topic, venue and keyword on the [website](https://minghuichen43.github.io/awesome-deep-phenomena/).**
+
 # Table of Contents
 
 <img width="35%" align="right" alt="DALLE" src="img/DALL·E 2024-01-15 16.32.32 - A highly detailed digital art piece featuring an artificial brain integrated with advanced technology and physics concepts. The brain, depicted in the.png" />

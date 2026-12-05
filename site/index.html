@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Awesome Deep Phenomena</title>
+  <meta name="description" content="A community-curated reading list of deep learning phenomena papers covering empirical studies, neural collapse, double descent, lottery tickets, emergence, neuroscience, information bottleneck, and neural tangent kernels, each with a short digest.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" id="theme-color" content="#08090a">
+  <meta property="og:title" content="Awesome Deep Phenomena">
+  <meta property="og:description" content="Explore, search, and read digests for 580+ curated papers and related resources on deep learning phenomena.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        // Dark is the default; only a saved choice of light changes it
+        if (localStorage.getItem('adp-theme') === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+          document.getElementById('theme-color').setAttribute('content', '#ffffff');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-view="papers">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Sticky top bar -->
+  <header class="topbar" id="topbar" role="banner">
+    <div class="container topbar-inner">
+      <a class="brand" href="#/papers" id="brand-home" aria-label="Awesome Deep Phenomena: home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 20 28"><path fill="currentColor" d="M6.5 2H16.8C13.6 6.2 12.8 9.6 15.2 13.6C17.8 18 17.2 22.4 13.2 26H3.2C6.4 21.8 7.2 18.4 4.8 14.4C2.2 10 2.8 5.6 6.5 2Z"/></svg>
+        </span>
+        <span class="brand-wordmark">Deep Phenomena</span>
+      </a>
+
+      <nav class="tabs" aria-label="Primary sections">
+        <a class="tab" href="#/papers" data-tab="papers"><span>Papers</span></a>
+        <a class="tab" href="#/resources" data-tab="resources"><span>Resources</span></a>
+        <a class="tab" href="#/about" data-tab="about"><span>About</span></a>
+      </nav>
+
+      <form class="topbar-search" id="topbar-search-form" role="search" onsubmit="return false">
+        <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M12.8 12.8L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <input id="topbar-search" type="search" autocomplete="off" spellcheck="false" placeholder="Search papers…" aria-label="Search archive">
+        <kbd class="search-kbd" id="topbar-kbd" aria-hidden="true">⌘K</kbd>
+        <button class="search-clear" id="topbar-search-clear" type="button" aria-label="Clear search" hidden>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </form>
+
+      <div class="topbar-actions">
+        <button class="topbar-icon-btn mobile-search-btn" id="mobile-search-btn" type="button" aria-expanded="false" aria-controls="topbar-search-form" aria-label="Toggle search">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M12.8 12.8L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="topbar-icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 12.1A6.6 6.6 0 017.9 4a6.6 6.6 0 108.1 8.1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/></svg>
+        </button>
+        <a class="topbar-icon-btn" href="https://github.com/MinghuiChen43/awesome-deep-phenomena" target="_blank" rel="noopener" aria-label="GitHub repository" title="View on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- =========================================================== PAPERS VIEW -->
+    <section class="view view-papers" data-view="papers" aria-labelledby="hero-title">
+
+      <!-- Intro: title, one-line description, search -->
+      <section class="opening-band">
+        <div class="container intro">
+          <div class="intro-text">
+            <h1 id="hero-title" class="display-headline">Deep Phenomena</h1>
+            <p class="display-deck" id="hero-intro"></p>
+          </div>
+
+          <form class="hero-search" id="hero-search-form" role="search" onsubmit="return false">
+            <label class="search-field">
+              <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M12.8 12.8L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <input id="hero-search" type="search" autocomplete="off" spellcheck="false" placeholder="Search titles, authors, venues, keywords and digests" aria-label="Search papers">
+              <button class="search-clear" id="hero-search-clear" type="button" aria-label="Clear search" hidden>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </button>
+              <kbd class="search-kbd" id="hero-kbd" aria-hidden="true">⌘K</kbd>
+            </label>
+            <p class="search-help" aria-label="Search operators">
+              <span>Operators</span>
+              <button type="button" class="op-chip" data-op="author:">author:</button>
+              <button type="button" class="op-chip" data-op="title:">title:</button>
+              <button type="button" class="op-chip" data-op="venue:">venue:</button>
+              <button type="button" class="op-chip" data-op="year:">year:</button>
+              <button type="button" class="op-chip" data-op="kw:">kw:</button>
+              <span class="help-sep" aria-hidden="true"></span>
+              <span>“exact phrase”</span>
+            </p>
+          </form>
+
+          <div class="masthead-bar">
+            <div class="quick-starts" id="quick-starts" aria-label="Quick starting points"></div>
+          </div>
+
+          <!-- Papers per year: a small Scholar-style histogram; click a year to filter -->
+          <aside class="intro-years" aria-labelledby="years-label">
+            <div class="years-head">
+              <span id="years-label">Papers per year</span>
+              <span class="years-readout" id="years-readout" aria-live="polite"></span>
+            </div>
+            <div class="years-chart" id="years-chart" role="group" aria-label="Filter by year"></div>
+            <div class="years-axis" id="years-axis" aria-hidden="true"></div>
+            <button type="button" class="trends-toggle" id="trends-toggle" aria-expanded="false" aria-controls="trends-panel">
+              <span class="tt-wide">Breakdown by topic</span><span class="tt-narrow">Papers per year</span>
+              <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Band B (on demand): publication trends chart -->
+      <section class="trends-panel" id="trends-panel" aria-labelledby="hist-caption" hidden>
+        <div class="container">
+          <figure class="trends-figure">
+            <figcaption class="trends-head">
+              <div>
+                <h2 id="hist-caption" class="section-display">Papers per year, by topic</h2>
+                <p class="trends-hint">By year of first submission. Click a column to filter by year, or drag across columns for a range.</p>
+              </div>
+              <div class="trends-head-right">
+                <span class="hist-range" id="hist-range" aria-live="polite"></span>
+                <button type="button" class="btn btn-sm" id="trends-close">Close</button>
+              </div>
+            </figcaption>
+            <div class="hist" id="hist">
+              <svg class="hist-svg" aria-hidden="true"></svg>
+              <div class="hist-hits" role="group" aria-label="Filter by year: click a year, shift-click or drag to select a range"></div>
+              <div class="hist-tip" role="tooltip" hidden></div>
+            </div>
+            <div class="trends-foot">
+              <div class="trends-legend" id="trends-legend" aria-label="Topic colors"></div>
+              <details class="viz-table">
+                <summary>View as table</summary>
+                <div class="viz-table-wrap" id="hist-table"></div>
+              </details>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Library: topic index sidebar + paper list -->
+      <section class="library" id="library" aria-labelledby="library-heading">
+        <div class="container library-layout">
+          <aside class="library-side" aria-label="Topics">
+            <h2 class="side-label">Topics</h2>
+            <nav class="chapter-strip" id="spot-pillars" aria-label="Filter by topic"></nav>
+          </aside>
+
+          <div class="library-main">
+
+          <!-- Header: index title / active topic + display controls -->
+          <div class="library-top">
+            <div class="library-opener-main">
+              <div class="library-title-group">
+                <h2 class="section-display" id="library-heading">All papers</h2>
+                <p class="library-count" id="result-count" aria-live="polite" aria-atomic="true"></p>
+              </div>
+            </div>
+
+            <div class="library-top-right">
+              <div class="library-display-controls">
+                <div class="segmented" role="radiogroup" aria-label="Reading density" id="density-toggle">
+                  <button type="button" role="radio" data-density="comfortable" aria-checked="true" aria-label="Comfortable" title="Comfortable"><svg class="seg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11M2.5 6h7M2.5 10h11M2.5 12.5h7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span class="seg-label">Comfortable</span></button>
+                  <button type="button" role="radio" data-density="compact" aria-checked="false" aria-label="Compact" title="Compact"><svg class="seg-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11M2.5 6.5h11M2.5 9.5h11M2.5 12.5h11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span class="seg-label">Compact</span></button>
+                </div>
+                <label class="select-wrap" title="Group papers">
+                  <span class="visually-hidden">Group by</span>
+                  <select id="group-by" aria-label="Group results by">
+                    <option value="none" data-short="Group">No grouping</option>
+                    <option value="year" data-short="By year">Group: Year</option>
+                    <option value="topic" data-short="By topic">Group: Topic</option>
+                  </select>
+                </label>
+                <label class="select-wrap" title="Sort papers">
+                  <span class="visually-hidden">Sort by</span>
+                  <select id="sort-by" aria-label="Sort by">
+                    <option value="auto">Sort: Newest</option>
+                    <option value="old">Sort: Oldest</option>
+                    <option value="title">Sort: Title A–Z</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <!-- Topic description: spans the full width under the title row -->
+            <div class="topic-inline" id="topic-banner" hidden></div>
+          </div>
+
+          <!-- Sticky toolbar: filters -->
+          <div class="library-toolbar" id="library-toolbar">
+
+          <!-- Unified Ruled Filter Bar -->
+          <div class="filter-bar" id="filter-bar" role="region" aria-label="Filter papers">
+            <div class="filter-group">
+              <div class="popover-wrap">
+                <button type="button" class="filter-btn" id="btn-pop-topic" aria-expanded="false" aria-haspopup="true">
+                  <span>Topic</span>
+                  <span class="filter-btn-val" id="val-pop-topic"></span>
+                  <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                </button>
+                <div class="popover popover-wide" id="pop-topic" hidden>
+                  <div class="popover-head">
+                    <span class="popover-label">Topics</span>
+                    <button type="button" class="text-btn" data-clear-facet="topic">Clear</button>
+                  </div>
+                  <div class="facet-topics" id="facet-topics"></div>
+                </div>
+              </div>
+
+              <div class="popover-wrap">
+                <button type="button" class="filter-btn" id="btn-pop-years" aria-expanded="false" aria-haspopup="true">
+                  <span>Years</span>
+                  <span class="filter-btn-val" id="val-pop-years"></span>
+                  <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                </button>
+                <div class="popover" id="pop-years" hidden>
+                  <div class="popover-head">
+                    <span class="popover-label">Publication window</span>
+                    <button type="button" class="text-btn" data-clear-years>Clear</button>
+                  </div>
+                  <div class="year-presets" id="year-presets"></div>
+                  <div class="year-range">
+                    <label><span class="field-label">From</span><select id="year-from" aria-label="From year"></select></label>
+                    <span class="year-dash" aria-hidden="true">–</span>
+                    <label><span class="field-label">To</span><select id="year-to" aria-label="To year"></select></label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="popover-wrap">
+                <button type="button" class="filter-btn" id="btn-pop-venue" aria-expanded="false" aria-haspopup="true">
+                  <span>Venue</span>
+                  <span class="filter-btn-val" id="val-pop-venue"></span>
+                  <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                </button>
+                <div class="popover popover-wide" id="pop-venue" hidden>
+                  <div class="popover-head">
+                    <span class="popover-label">Conferences &amp; journals</span>
+                    <button type="button" class="text-btn" data-clear-facet="venue">Clear</button>
+                  </div>
+                  <div class="chips popover-scroll" id="facet-venues"></div>
+                </div>
+              </div>
+
+              <div class="popover-wrap">
+                <button type="button" class="filter-btn" id="btn-pop-keywords" aria-expanded="false" aria-haspopup="true">
+                  <span>Keywords</span>
+                  <span class="filter-btn-val" id="val-pop-keywords"></span>
+                  <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                </button>
+                <div class="popover popover-wide" id="pop-keywords" hidden>
+                  <div class="popover-head">
+                    <span class="popover-label">Top keywords in these results</span>
+                    <button type="button" class="text-btn" data-clear-facet="kw">Clear</button>
+                  </div>
+                  <div class="chips popover-scroll" id="facet-keywords"></div>
+                </div>
+              </div>
+
+              <span class="filter-sep" aria-hidden="true"></span>
+
+              <button type="button" class="toggle-pill" id="pill-recent" aria-pressed="false" title="Recent papers">
+                <span>Recent</span>
+                <span class="n" id="count-recent"></span>
+              </button>
+              <button type="button" class="toggle-pill" id="pill-code" aria-pressed="false" title="Papers with a linked code repository">
+                <span>Has code</span>
+                <span class="n" id="count-code"></span>
+              </button>
+            </div>
+
+            <button type="button" class="text-btn reset-btn" id="clear-all" hidden>Reset all</button>
+          </div>
+          </div>
+
+          <div class="active-filters" id="active-filters"></div>
+
+          <div class="paper-list" id="paper-list" data-density="comfortable"></div>
+
+          <nav class="pagination" id="pagination" aria-label="Paper pages" hidden></nav>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ======================================================== RESOURCES VIEW -->
+    <section class="view view-resources" data-view="resources" aria-labelledby="res-title" hidden>
+      <header class="subpage-head">
+        <div class="container subpage-head-grid">
+          <div class="subpage-head-main">
+            <h1 id="res-title" class="display-headline display-headline-sub">Resources</h1>
+            <p class="subpage-lede">Companion paper lists and machine learning theory blogs exploring deep learning phenomena, optimization, and generalization.</p>
+            <div class="subpage-meta-row">
+              <span class="subpage-meta" id="res-kicker-meta"></span>
+              <a class="arrow-link" href="https://github.com/MinghuiChen43/awesome-deep-phenomena/issues/new" target="_blank" rel="noopener">
+                <span>Suggest a resource</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="container res-wrap">
+        <div class="res-controls">
+          <div class="res-atlas" role="tablist" aria-label="Resource categories" id="res-tabs"></div>
+          <div class="res-domain-bar" id="res-domains" aria-label="Filter resources by domain"></div>
+        </div>
+        <div class="res-body" id="res-body"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ ABOUT VIEW -->
+    <section class="view view-about" data-view="about" aria-labelledby="about-title" hidden>
+      <header class="subpage-head">
+        <div class="container subpage-head-grid">
+          <div class="subpage-head-main">
+            <h1 id="about-title" class="display-headline display-headline-sub">Contribute</h1>
+            <p class="subpage-lede">Awesome Deep Phenomena is maintained collaboratively on GitHub. Every merged pull request to <code>README.md</code> rebuilds this site automatically.</p>
+            <div class="subpage-meta-row">
+              <a class="btn btn-primary btn-sm" href="https://github.com/MinghuiChen43/awesome-deep-phenomena/compare" target="_blank" rel="noopener">
+                <span>Open a pull request</span>
+              </a>
+              <a class="arrow-link" href="https://github.com/MinghuiChen43/awesome-deep-phenomena/blob/master/AGENTS.md" target="_blank" rel="noopener">
+                <span>Read AGENTS.md</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="container about-wrap">
+        <div class="about-body" id="about-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner" id="footer"></div>
+  </footer>
+
+  <!-- Paper drawer -->
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer-scrim" data-close></div>
+    <article class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1"></article>
+  </div>
+
+  <!-- Back-to-top button -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" hidden>
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript><p class="noscript">This site needs JavaScript for search and filtering. The full list is available on <a href="https://github.com/MinghuiChen43/awesome-deep-phenomena">GitHub</a>.</p></noscript>
+  <div class="load-error" id="load-error" hidden>
+    <p>The paper dataset did not load. Run <code>python3 scripts/build_site.py</code> to generate <code>site/data/data.js</code>.</p>
+  </div>
+
+  <script src="data/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

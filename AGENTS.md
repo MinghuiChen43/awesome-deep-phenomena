@@ -161,3 +161,10 @@ Before the final response:
 - Preserve existing wording and formatting outside the touched insertion points.
 - Use Markdown-compatible ASCII punctuation in new instructions and entries unless the paper title or author names require non-ASCII characters.
 - Do not run broad reformatters on `README.md`.
+
+## Website
+
+- `site/` is served at https://minghuichen43.github.io/awesome-deep-phenomena/. Every push to `master` that touches `README.md` or the site rebuilds and deploys it (`.github/workflows/pages.yml`), so adding a paper needs no website edits.
+- `site/data/` is generated from `README.md` by `scripts/build_site.py`. Do not edit or commit it.
+- To check that a new entry parses, run `python3 scripts/build_site.py --check`. If a Markdown format change breaks it, fix the parser, not the data.
+- To preview, build and then run `python3 -m http.server -d site 8000`.
