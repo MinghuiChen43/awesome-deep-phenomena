@@ -34,6 +34,11 @@ Our understanding of modern neural networks lags behind their practical successe
 
 ### Empirical Study: 2026
 
+- Endogenous Forgetting in RL Post-Training. [[paper]](https://arxiv.org/abs/2611.35529)
+  - Jingyan Shen, Stephanie Milani, Akshay Krishnamurthy, Jordan T. Ash.
+  - Key Word: Reinforcement Learning; LLM Post-Training; Catastrophic Forgetting; Non-Stationarity; Experience Replay.
+  - <details><summary>Digest</summary> In on-policy RL post-training of LLMs, the evolving model determines its own training distribution, which can make it lose behaviors it could previously produce. The authors call this endogenous forgetting and isolate it with a controlled experiment: supervised learning on successful traces from an RL run, presented in their original temporal order, causes substantially more forgetting and lower solution coverage than the same traces shuffled. Across multiple reasoning tasks and model families, replaying successful trajectories reduces forgetting and prompt-level performance oscillations, matches or improves final pass@1, and substantially improves solution coverage over standard RL.</details>
+
 - Staged Depth Training: A Representation Curriculum for PINNs. [[paper]](https://arxiv.org/abs/2609.30299)
   - Kejia Zhang, Youran Sun, Haizhao Yang.
   - Key Word: Physics-Informed Neural Networks; Depth Scaling; Representation Curriculum; Staged Training; PINNacle.
