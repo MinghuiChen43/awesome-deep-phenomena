@@ -1611,7 +1611,7 @@
         <div class="about-section-head">
           <div>
             <h2>How to contribute</h2>
-            <p>Three ways to add a paper or resource. Pick whichever suits you.</p>
+            <p>Please open a pull request directly instead of an issue—PRs are much easier to review and merge.</p>
           </div>
         </div>
 
@@ -1629,23 +1629,23 @@
 
             <article class="contrib-row">
               <div class="contrib-row-head">
-                <h3>Suggest via issue or email</h3>
-                <div class="contrib-row-actions">
-                  <a class="text-btn" href="${repo}/issues/new" target="_blank" rel="noopener">Open an issue</a>
-                  <a class="text-btn" href="mailto:ming_hui.chen@outlook.com">Email</a>
-                </div>
-              </div>
-              <p>Recommend a paper, blog, or companion list—or flag a typo, broken link, or conference venue update without editing Markdown directly.</p>
-            </article>
-
-            <article class="contrib-row">
-              <div class="contrib-row-head">
                 <h3>Add via Codex or Claude</h3>
                 <div class="contrib-row-actions">
                   <a class="text-btn" href="${repo}/blob/master/AGENTS.md" target="_blank" rel="noopener">View AGENTS.md</a>
                 </div>
               </div>
-              <p>The repo ships with <code>AGENTS.md</code> so coding agents fetch arXiv metadata, check duplicates, pick the topic, write a digest, and insert cleanly.</p>
+              <p>The repo ships with <code>AGENTS.md</code> so coding agents fetch arXiv metadata, check duplicates, pick the topic, write a digest, and prepare a clean PR.</p>
+            </article>
+
+            <article class="contrib-row">
+              <div class="contrib-row-head">
+                <h3>Quick edits, resources &amp; fixes</h3>
+                <div class="contrib-row-actions">
+                  <a class="text-btn" href="${repo}/edit/master/README.md" target="_blank" rel="noopener">Edit README.md</a>
+                  <a class="text-btn" href="mailto:ming_hui.chen@outlook.com">Email</a>
+                </div>
+              </div>
+              <p>Adding a blog or companion list, or fixing a typo, broken link, or conference venue? Edit <code>README.md</code> directly on GitHub to propose a PR. For other inquiries, reach out by email.</p>
             </article>
           </div>
 

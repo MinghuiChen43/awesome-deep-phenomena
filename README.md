@@ -3210,14 +3210,23 @@ Our understanding of modern neural networks lags behind their practical successe
 
 # Contributing
 
-Welcome to recommend papers that you find interesting and focused on deep phenomena. You can submit an issue or contact me via [[email]](mailto:ming_hui.chen@outlook.com). Also, if there are any errors in the paper information, please feel free to correct me.
+Contributions are welcome! To add a paper, suggest a related resource, or fix paper metadata (typos, broken links, venue updates), please **open a pull request directly** against `README.md` rather than opening an issue. Every merged PR to `README.md` automatically rebuilds the website. For other inquiries, you can reach me via [[email]](mailto:ming_hui.chen@outlook.com).
 
-Formatting (The order of the papers is reversed based on the initial submission time to arXiv)
-- Paper Title [[paper]](https://arxiv.org/abs/xxxx.xxxx)
-  - Authors. *Published Conference or Journal*
-  - Key Word: XXX.
-  - <details><summary>Digest</summary> XXXXXX
+Formatting (ordered newest-first by initial arXiv submission date; omit the venue if preprint-only):
+
+```markdown
+- Paper Title. [[paper]](https://arxiv.org/abs/xxxx.xxxxx)
+  - Author One, Author Two. *Published Conference or Journal*
+  - Key Word: Keyword One; Keyword Two; Keyword Three.
+  - <details><summary>Digest</summary> Concise 2-4 sentence summary of the paper.</details>
+```
+
+Before opening a PR, you can optionally run `python3 scripts/build_site.py --check` to verify that `README.md` parses cleanly.
 
 ## Agent-Assisted Updates
 
-This repository includes `AGENTS.md` for reproducible Codex/Claude paper additions. From the repository root, ask: `Use this project's AGENTS.md. Add this arXiv paper to README.md: https://arxiv.org/abs/xxxx.xxxxx`
+This repository includes [`AGENTS.md`](AGENTS.md) so coding agents (Codex, Claude, etc.) can add arXiv papers reproducibly and prepare a clean PR. From the repository root, ask:
+
+```text
+Use this project's AGENTS.md. Add this arXiv paper to README.md: https://arxiv.org/abs/xxxx.xxxxx
+```

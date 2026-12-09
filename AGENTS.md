@@ -2,11 +2,17 @@
 
 ## Project Context
 
-This repository is a curated Awesome list for papers and resources about deep learning phenomena. The main file for Codex-assisted updates is:
+This repository is a curated Awesome list for papers and resources about deep learning phenomena. The main file for agent-assisted updates is:
 
 - `README.md`: the primary curated paper list shown on GitHub.
 
 Preserve the current Markdown style, table of contents, badges, image links, related-resource section, and contribution text unless the user explicitly asks to edit them.
+
+## Contribution Workflow
+
+- Submit paper additions, related resources, and metadata corrections directly as a pull request against `master` rather than opening an issue.
+- Keep pull requests focused on `README.md` (touch `AGENTS.md` or `site/` only when explicitly requested). Do not edit or commit generated `site/data/` files.
+- When preparing a PR from a fork or branch, keep changes scoped cleanly to the requested entries and verify with `python3 scripts/build_site.py --check` before opening the PR.
 
 ## Default Task: Add an arXiv Paper
 
@@ -149,10 +155,11 @@ Add accepted arXiv papers to `README.md` only.
 
 ### 7. Validate Before Finishing
 
-Before the final response:
+Before the final response (or before opening a pull request):
 
 - Re-run the duplicate search for the arXiv ID.
-- Inspect `git diff -- README.md AGENTS.md`.
+- Run `python3 scripts/build_site.py --check` to confirm `README.md` parses cleanly with no regressions.
+- Inspect `git diff -- README.md AGENTS.md` and verify `site/data/` is not staged or committed.
 - Confirm that `README.md` was edited, or explain why no edit was needed.
 
 ## General Editing Rules
@@ -164,7 +171,7 @@ Before the final response:
 
 ## Website
 
-- `site/` is served at https://minghuichen43.github.io/awesome-deep-phenomena/. Every push to `master` that touches `README.md` or the site rebuilds and deploys it (`.github/workflows/pages.yml`), so adding a paper needs no website edits.
+- `site/` is served at https://minghuichen43.github.io/awesome-deep-phenomena/. Every push to `master` (including merged PRs) that touches `README.md` or the site rebuilds and deploys it (`.github/workflows/pages.yml`), so adding a paper needs no website edits.
 - `site/data/` is generated from `README.md` by `scripts/build_site.py`. Do not edit or commit it.
 - To check that a new entry parses, run `python3 scripts/build_site.py --check`. If a Markdown format change breaks it, fix the parser, not the data.
 - To preview, build and then run `python3 -m http.server -d site 8000`.
